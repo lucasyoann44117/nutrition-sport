@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1115" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="YSO" />
+    <title>YSO – L'énergie qui vous suit</title>
+    <base href="/nutrition-sport/" />
+    <link href="_framework/dotnet.19h4z0znhx.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-q9y/QvhAgIPvmLt6fjoOTQHm1SRVjGf5jCPI9RQxC1s=" />
+    <link rel="stylesheet" href="_content/Nutrition.UI/appli.css" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.19h4z0znhx.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.fjs3m97uoj.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/dotnet.19h4z0znhx.js": "sha256-q9y/QvhAgIPvmLt6fjoOTQHm1SRVjGf5jCPI9RQxC1s=",
+    "./_framework/dotnet.js": "sha256-q9y/QvhAgIPvmLt6fjoOTQHm1SRVjGf5jCPI9RQxC1s=",
+    "./_framework/dotnet.native.fjs3m97uoj.js": "sha256-xcKQPlbb5mfj5lE1rJKQhShgrlNP8tvn/gGUzhrkuhQ=",
+    "./_framework/dotnet.native.js": "sha256-xcKQPlbb5mfj5lE1rJKQhShgrlNP8tvn/gGUzhrkuhQ=",
+    "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
+    "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U="
+  }
+}</script>
+</head>
+<body>
+    <!-- Écran de chargement YSO (logo qui bat, ligne de pouls, slogan) : même dessin que dans Appli.razor. -->
+    <div id="app"><div class="chargement"><img class="logo-chargement" src="_content/Nutrition.UI/logo-yso.png" alt="" /><svg class="ecg" viewBox="0 0 180 36"><defs><linearGradient id="ecg-degrade"><stop offset="0" stop-color="#ff8a3d" /><stop offset="1" stop-color="#7ed957" /></linearGradient></defs><path pathLength="300" d="M0 18 H62 L70 18 L76 6 L84 32 L92 2 L100 26 L106 18 H180" /></svg><strong>YSO</strong><small>L'énergie qui vous suit</small></div></div>
+    <div id="blazor-error-ui" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#e8667a;color:#000;padding:10px;z-index:99">
+        Une erreur est survenue. <a href="." class="reload">Recharger</a>
+    </div>
+    <script src="_content/Nutrition.UI/appli.js"></script>
+    <script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
+    <script>
+        // Mises à jour : on vérifie au lancement et à chaque retour dans l'appli ; une nouvelle version recharge la page une fois.
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' }).then(reg => {
+                document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
+            });
+            let recharge = false;
+            const avaitUneVersion = !!navigator.serviceWorker.controller;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!avaitUneVersion || recharge) return;
+                recharge = true; location.reload();
+            });
+        }
+    </script>
+</body>
+</html>
