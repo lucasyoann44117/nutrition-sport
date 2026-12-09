@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strava de Sophie</title>
+<style>
+:root{--bg:#f4f5f2;--fg:#1c211e;--mut:#5f6b64;--acc:#fc4c02;--ok:#1f9d6b;--err:#c62828;--carte:#fff;--bord:#dde2dd;--code:#eef1ed}
+@media (prefers-color-scheme:dark){:root{--bg:#111513;--fg:#e8ede9;--mut:#9aa7a0;--carte:#1a1f1c;--bord:#2a332e;--code:#232a26;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 -apple-system,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left)) 60px max(16px,env(safe-area-inset-right))}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:1.6rem;line-height:1.2;margin:0}
+h2{font-size:1.15rem;margin:0;display:flex;gap:10px;align-items:center}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;flex:none}
+.etape{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.etape.faite{opacity:.6}
+.etape.faite h2::after{content:"✓ fait";color:var(--ok);font-size:.9rem;margin-left:auto}
+p{margin:0}.mut{color:var(--mut);font-size:.95rem}
+.ch{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.nom{min-width:150px;color:var(--mut);font-size:.95rem}
+.val{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;background:var(--code);border-radius:8px;padding:6px 10px;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+button,a.btn{font:600 1rem -apple-system,system-ui,sans-serif;border:0;border-radius:999px;padding:10px 18px;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec{background:var(--code);color:var(--fg);padding:6px 14px;font-size:.9rem}
+button:disabled{opacity:.5;cursor:default}
+input{font:1rem ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;border:1px solid var(--bord);background:var(--bg);color:var(--fg);width:100%}
+label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:.95rem}
+.msg{padding:10px 14px;border-radius:10px;background:var(--code)}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+</style></head><body><main>
+<h1>Les séances Strava de Sophie</h1>
+<p class="mut">Sa Coros envoie ses séances à Strava ; cette page les fait arriver toutes seules dans l'appli, toutes les heures. À faire une seule fois, <b>sur le PC</b>, avec Sophie.</p>
+<div id="etat" class="msg">Vérification…</div>
+
+<section class="etape" id="e1">
+  <h2><span class="num">1</span>Préparer l'appli Strava de Yoann</h2>
+  <p class="mut">Depuis juin 2026, créer une appli Strava est réservé aux abonnés. On utilise donc l'appli de Yoann (abonné), passée à 10 athlètes : elle servira aussi à Sophie. ROVE GPX n'est pas touché.</p>
+  <ol>
+    <li><b>Yoann</b> ouvre sa page d'appli : <a class="btn" href="https://www.strava.com/settings/api" target="_blank" rel="noopener">Ouvrir Strava › Mon application API</a></li>
+    <li>Il note l'actuel <b>Domaine de rappel d'autorisation</b> (pour ROVE GPX : <b>rovegpx.local</b>), puis le remplace par celui-ci (Modifier, coller, Enregistrer) :</li>
+  </ol>
+  <div class="ch"><span class="nom">Domaine de rappel d'autorisation</span><span class="val" id="c3">lucasyoann44117.github.io</span><button class="sec" data-c="c3">Copier</button></div>
+  <p class="mut"><b>À la fin (après l'étape 3)</b>, remettre <b>rovegpx.local</b> : ROVE en a besoin s'il doit un jour se reconnecter à Strava. Les liaisons déjà faites (Yoann dans ROVE, Sophie ici) continuent de marcher dans les deux cas.</p>
+</section>
+
+<section class="etape" id="e2">
+  <h2><span class="num">2</span>Coller l'ID et le secret</h2>
+  <p>Sur la même page Strava (celle de Yoann) : copie l'<b>ID du client</b>, puis appuie sur <b>Afficher</b> à côté de « Secret du client » et copie-le.</p>
+  <label>ID du client (des chiffres)<input id="cid" inputmode="numeric" autocomplete="off"></label>
+  <label>Secret du client<input id="sec" autocomplete="off" spellcheck="false"></label>
+  <div><button id="enreg">Enregistrer</button></div>
+  <div id="m2" class="msg" hidden></div>
+</section>
+
+<section class="etape" id="e3">
+  <h2><span class="num">3</span>Autoriser</h2>
+  <p><b>Attention :</b> avant ce bouton, Yoann se <b>déconnecte de strava.com</b> sur ce navigateur (sinon c'est son compte à lui qui serait relié). Puis Sophie appuie ici, se connecte avec <b>son</b> compte Strava, et touche <b>Autoriser</b>. Elle revient ensuite sur cette page.</p>
+  <div><button id="autor">Autoriser Strava pour Sophie</button></div>
+  <div id="m3" class="msg" hidden></div>
+</section>
+</main>
+<script>
+const URL_API = "https://erqcogetohtjibcffwxv.supabase.co/rest/v1/rpc/";
+const CLE_PUBLIQUE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVycWNvZ2V0b2h0amliY2Zmd3h2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4Nzk0MTAsImV4cCI6MjExMTQ1NTQxMH0.WGgn8rwIvTHtMjZEgAMc5D-kkjiTpwkVsomc6CIfd7w";
+const RETOUR = "https://lucasyoann44117.github.io/nutrition-sport/strava.html";
+// Clé du foyer : celle de l'appli sur cet appareil, sinon demandée une fois (gardée le temps de la page).
+function cleFoyer() {
+  try { const s = JSON.parse(localStorage.getItem("nutrition:synchro") || "{}"); if (s.cle) return s.cle; } catch {}
+  let c = sessionStorage.getItem("cleFoyer");
+  if (!c) { c = (prompt("Colle la clé du foyer (appli › Profil › Synchronisation)") || "").trim(); if (c) sessionStorage.setItem("cleFoyer", c); }
+  return c;
+}
+async function rpc(f, corps) {
+  if (f !== "strava_client_id") corps = Object.assign({ p_cle: cleFoyer() }, corps || {});
+  const r = await fetch(URL_API + f, { method: "POST", headers: { apikey: CLE_PUBLIQUE, Authorization: "Bearer " + CLE_PUBLIQUE, "Content-Type": "application/json" }, body: JSON.stringify(corps || {}) });
+  const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch {}
+  if (!r.ok) throw new Error(j && j.message ? j.message : t);
+  return j;
+}
+function msg(id, texte, ok) { const m = document.getElementById(id); m.hidden = false; m.textContent = texte; m.className = "msg " + (ok ? "ok" : "err"); }
+const $ = id => document.getElementById(id);
+
+async function etat() {
+  try {
+    const l = await rpc("strava_etat");
+    const appli = l.find(x => x.personne === "appli"), so = l.find(x => x.personne === "sophie");
+    const conf = appli && appli.configuree;
+    $("e1").classList.toggle("faite", !!conf); $("e2").classList.toggle("faite", !!conf);
+    $("enreg").disabled = !!conf; $("autor").disabled = !conf;
+    if (so) {
+      $("e3").classList.add("faite");
+      const quand = so.derniere_synchro ? new Date(so.derniere_synchro).toLocaleString("fr-FR") : "pas encore";
+      $("etat").className = "msg " + (so.erreur ? "err" : "ok");
+      $("etat").textContent = so.erreur ? "Strava relié, mais une erreur : " + so.erreur : `Strava de ${so.prenom || "Sophie"} relié. Dernière récupération : ${quand}.`;
+    } else {
+      $("etat").className = "msg"; $("etat").textContent = conf ? "Appli Strava enregistrée. Il reste l'étape 3." : "Rien n'est encore fait : commence par l'étape 1.";
+    }
+  } catch (e) { $("etat").className = "msg err"; $("etat").textContent = "Serveur injoignable : " + e.message; }
+}
+
+document.querySelectorAll("button[data-c]").forEach(b => b.addEventListener("click", () => {
+  const t = $(b.dataset.c).textContent.trim();
+  navigator.clipboard.writeText(t).then(() => { b.textContent = "Copié ✓"; setTimeout(() => b.textContent = "Copier", 1500); }, () => {});
+}));
+
+$("enreg").addEventListener("click", async () => {
+  try { await rpc("strava_configurer", { p_client_id: $("cid").value.trim(), p_client_secret: $("sec").value.trim() }); $("sec").value = ""; msg("m2", "Enregistré.", true); etat(); }
+  catch (e) { msg("m2", e.message, false); }
+});
+
+$("autor").addEventListener("click", async () => {
+  try {
+    const id = await rpc("strava_client_id");
+    location.href = "https://www.strava.com/oauth/authorize?client_id=" + encodeURIComponent(id) + "&response_type=code&approval_prompt=auto&scope=activity:read_all&state=sophie&redirect_uri=" + encodeURIComponent(RETOUR);
+  } catch (e) { msg("m3", e.message, false); }
+});
+
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (q.get("error")) { msg("m3", "Strava : autorisation refusée (" + q.get("error") + "). Recommence l'étape 3 et appuie sur Autoriser.", false); }
+  else if (q.get("code")) {
+    msg("m3", "Liaison avec Strava en cours…", true);
+    if (!(q.get("scope") || "").includes("activity:read")) msg("m3", "Il faut laisser cochée la case « voir les activités » sur la page Strava. Recommence l'étape 3.", false);
+    else try { const r = await rpc("strava_lier", { p_personne: q.get("state") || "sophie", p_code: q.get("code") }); msg("m3", "C'est fait : " + r + ". Elles arrivent dans l'appli.", true); }
+    catch (e) { msg("m3", e.message, false); }
+    history.replaceState(null, "", location.pathname);
+  }
+  etat();
+})();
+</script>
+</body></html>
