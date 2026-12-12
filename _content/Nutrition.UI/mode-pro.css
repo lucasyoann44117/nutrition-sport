@@ -1,0 +1,180 @@
+/* Suite Y&S, Édition Entreprise de YSO (12/12/2026, Yoann).
+   Charte : E:\claude\commun\suite\charte\ ; règle : SUITE-PRO.md ; couleurs « --suite-… » : suite.css (copie).
+   Rien ne change tant que <html data-gabarit="pro"> n'est pas posé par suite.js : le mode perso (nuit, dégradé énergie)
+   reste celui de tous les jours. Bascule : rond « Y&S » (barre latérale au PC, en-tête au téléphone).
+   Comme en WinDev un gabarit qu'on change d'un coup : on remplace les couleurs de base, tous les écrans suivent. */
+
+/* Étape 1/3 : les variables de YSO prennent les couleurs de la suite (clair et sombre suivent tout seuls). */
+html[data-gabarit="pro"] {
+  --fond: var(--suite-fond);                       /* fond de page gris très clair */
+  --surface: var(--suite-surface);                 /* cartes blanches */
+  --surface-2: var(--suite-surface-2);             /* fond secondaire */
+  --surface-3: var(--suite-surface-3);             /* boutons secondaires, survol */
+  --encre: var(--suite-texte);                     /* texte principal */
+  --doux: var(--suite-texte-doux);                 /* texte secondaire */
+  --tres-doux: var(--suite-texte-tres-doux);       /* texte discret */
+  --trait: var(--suite-trait);                     /* bordures fines */
+  --ombre: var(--suite-ombre);                     /* ombre des cartes */
+  --ombre-forte: var(--suite-ombre-forte);         /* ombre des fenêtres */
+
+  /* La barre latérale « nuit » devient un panneau gris clair, comme Outlook. */
+  --nuit: var(--suite-surface-2);                  /* fond de la barre */
+  --nuit-2: var(--suite-surface-3);                /* survol d'un lien */
+  --nuit-3: var(--suite-trait-fort);               /* séparations */
+  --sur-nuit: var(--suite-texte);                  /* texte de la barre */
+  --sur-nuit-doux: var(--suite-texte-doux);        /* liens non choisis */
+
+  /* Couleur d'action : le bleu Y&S ; le dégradé énergie devient le dégradé bleu → cyan de la charte. */
+  --energie: var(--suite-marque);                  /* couleur d'action */
+  --energie-2: var(--suite-marque-presse);         /* sa version foncée */
+  --degrade: linear-gradient(90deg, var(--suite-bouton-debut), var(--suite-bouton-fin));   /* bouton principal */
+
+  /* États : ceux de la charte. Les couleurs des données (protéines, glucides, eau…) ne changent pas : on les lit. */
+  --ok: var(--suite-succes);                       /* vert « réussi » */
+  --ok-doux: var(--suite-succes-doux);             /* son fond pâle */
+  --att: var(--suite-alerte);                      /* orange « attention » */
+  --att-doux: var(--suite-alerte-doux);            /* son fond pâle */
+  --mal: var(--suite-danger);                      /* rouge « problème » */
+  --mal-doux: var(--suite-danger-doux);            /* son fond pâle */
+
+  --titre: var(--suite-police-titre);              /* police des titres (Segoe UI) */
+  --texte: var(--suite-police-texte);              /* police du texte */
+  --r: var(--suite-r-grand);                       /* arrondi des cartes (12 px) */
+  --r-l: var(--suite-r-grand);                     /* arrondi des grandes cartes */
+}
+
+/* Étape 2/3 : habillage des éléments propres à YSO, selon la charte. */
+html[data-gabarit="pro"] body { font-weight: 400; font-size: 14.5px; }   /* texte moins gras, plus « bureau » */
+/* Le logo YSO ferait doublon avec la barre de suite (médaillon + « YSO ») : caché dans la suite. */
+html[data-gabarit="pro"] .marque, html[data-gabarit="pro"] .marque-profil { display: none; }
+/* Barre latérale : lien choisi sur fond blanc avec un trait bleu à gauche, comme Outlook. */
+html[data-gabarit="pro"] .barre { border-right: 1px solid var(--trait); }                       /* séparation fine */
+html[data-gabarit="pro"] .barre button.lien { border-radius: 4px; position: relative; font-weight: 400; }   /* liens sobres */
+html[data-gabarit="pro"] .barre button.lien.on { background: var(--surface); color: var(--encre); font-weight: 600; box-shadow: var(--ombre); }
+html[data-gabarit="pro"] .barre button.lien.on::before {                                        /* trait bleu à gauche */
+  content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px; border-radius: 2px; background: var(--energie);
+}
+/* Boutons : arrondi de 8 px, ombre bleue légère au lieu du halo rose. */
+html[data-gabarit="pro"] .btn { border-radius: 8px; font-weight: 600; box-shadow: 0 8px 18px rgb(31 111 224 / .25); }
+html[data-gabarit="pro"] .btn.sec { box-shadow: none; }                                           /* bouton secondaire à plat */
+html[data-gabarit="pro"] .btn.petit { border-radius: 8px; }                                      /* petits boutons aussi */
+html[data-gabarit="pro"] .carte { border-radius: 12px; }                                         /* cartes de la charte */
+html[data-gabarit="pro"] input, html[data-gabarit="pro"] select { border-radius: 4px; }          /* champs de la charte */
+html[data-gabarit="pro"] .qui, html[data-gabarit="pro"] .tete .reglages { box-shadow: none; border: 1px solid var(--trait); }   /* pastilles à plat */
+/* Bandeau du jour (hero) : le bleu du cadre de la suite, à la place de la nuit violette et rose. */
+html[data-gabarit="pro"] .hero {
+  background: linear-gradient(135deg, var(--suite-cadre-haut), var(--suite-cadre-milieu) 70%, var(--suite-cadre-bas) 140%);
+  border-radius: 12px;
+}
+html[data-gabarit="pro"] .hero::after { display: none; }                                         /* 12/12/2026 Yoann : plus de rayures, bandeau plat */
+
+/* 12/12/2026 Yoann : icônes des onglets à la charte : pastille bleue Y&S, dessin blanc ; l'émoji perso est caché. */
+html[data-gabarit="pro"] .ic-perso { display: none !important; }                                 /* pas d'émoji en Entreprise */
+html[data-gabarit="pro"] .ic-pro {                                                               /* la pastille */
+  display: inline-grid !important; place-items: center; width: 28px !important; height: 28px; border-radius: 8px;
+  background: linear-gradient(160deg, var(--suite-medaillon-moyen), var(--suite-medaillon-fonce));   /* bleu des médaillons */
+  opacity: .55; transform: none !important; transition: opacity .15s;                            /* onglet non choisi : estompé */
+}
+html[data-gabarit="pro"] .ic-pro svg { width: 18px; height: 18px; }                              /* dessin dans la pastille */
+html[data-gabarit="pro"] button.on .ic-pro { opacity: 1; }                                        /* onglet choisi : bleu plein */
+html[data-gabarit="pro"] nav.bas button.on { color: var(--suite-marque); }                        /* libellé de l'onglet choisi en bleu */
+
+/* 12/12/2026 Yoann : micro plat, bleu de la charte, ombre légère au lieu du halo rose. */
+html[data-gabarit="pro"] .micro { background: var(--suite-marque); box-shadow: 0 4px 12px rgb(14 52 112 / .35); }
+html[data-gabarit="pro"] .micro .micro-pro { display: block; width: 28px; height: 28px; }         /* dessin blanc du micro */
+html[data-gabarit="pro"] .micro.mains-libres { box-shadow: 0 0 0 3px color-mix(in srgb, var(--suite-marque) 35%, transparent); }   /* mains libres : liseré bleu */
+/* Téléphone : onglet choisi en bleu dans la barre du bas. */
+@media (max-width: 820px) {
+  html[data-gabarit="pro"] nav.bas button { border-radius: 4px; }                                /* zones de toucher sobres */
+}
+
+/* Étape 3/3 : place de la barre de suite en haut : la barre latérale du PC et l'en-tête collant s'arrêtent dessous. */
+html[data-gabarit="pro"] .tete { top: var(--suite-hauteur-totale); padding-top: 10px; }          /* l'encoche est prise par la barre */
+@media (min-width: 821px) {
+  html[data-gabarit="pro"] .barre { top: var(--suite-hauteur-totale); height: calc(100vh - var(--suite-hauteur-totale)); }
+}
+
+/* ---------- Graphiques façon Power BI (12/12/2026 Yoann, charte Y&S §6 : « le futur standard ») ----------
+   Séries de la charte (--suite-serie-1 à 6), barres pleines et plates, objectif en pointillés, légende en ronds.
+   Le mode perso garde ses couleurs vives et ses barres arrondies. */
+
+/* Couleurs des données : chaque nutriment ou sport prend une série de la charte, toujours la même partout. */
+html[data-gabarit="pro"] {
+  --c-kcal: var(--suite-serie-1);      /* calories : bleu Y&S */
+  --c-sport: var(--suite-serie-2);     /* sport, course : marine */
+  --c-lip: var(--suite-serie-3);       /* lipides : orange */
+  --c-prot: var(--suite-serie-4);      /* protéines : violet */
+  --c-eau: var(--suite-serie-5);       /* eau, natation : sarcelle */
+  --c-glu: var(--suite-serie-6);       /* glucides, vélo : or */
+  /* 12/12/2026 Yoann : les dégradés vert et bleu ciel du mode perso (boutons « Séance guidée », trait des cartes de
+     séance, barre d'avancement) passent au bleu de la marque, comme les boutons d'Office. */
+  --degrade-sport: var(--suite-marque);   /* vert lime → bleu Y&S uni */
+  --degrade-eau: var(--suite-marque);     /* bleu ciel → bleu Y&S uni */
+}
+/* 12/12/2026 Yoann : traits verts écrits en dur dans appli.css (aliment maison, plan de séance) → bleu de la marque. */
+html[data-gabarit="pro"] .item.maison, html[data-gabarit="pro"] .seance-plan { border-left-color: var(--suite-marque); }
+/* Bouton « Séance guidée » : écriture blanche sur le bleu, ombre douce au lieu du halo vert. */
+html[data-gabarit="pro"] .btn.sport { color: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .18); }
+/* Compte à rebours du repos : texte bleu clair uni (le dégradé découpé dans le texte n'a plus de sens en uni). */
+html[data-gabarit="pro"] .seance .compte.repos { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--suite-embleme-clair); }
+
+/* Barres des graphiques (calories par jour, sport par semaine) : coins de 2 px au lieu de 4 (la propriété CSS rx
+   remplace l'attribut rx="4" écrit dans PageProgres.razor). */
+html[data-gabarit="pro"] .graph rect { rx: 2px; }
+html[data-gabarit="pro"] .graph .g-lbl { font-weight: 400; fill: var(--suite-texte-doux); }     /* étiquettes d'axe grises, normales */
+html[data-gabarit="pro"] .graph .g-val { font-weight: 600; fill: var(--suite-texte); }          /* valeurs au-dessus des barres */
+html[data-gabarit="pro"] .graph .g-cible { stroke: var(--suite-texte); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }   /* objectif : pointillés fins */
+html[data-gabarit="pro"] .graph .g-cible-point { fill: var(--suite-texte); opacity: .7; r: 1.6px; }   /* point d'objectif plus discret */
+html[data-gabarit="pro"] .graph .b-vide { fill: var(--suite-surface-3); }                       /* jour non noté : gris */
+/* 12/12/2026 Yoann : plus de feu tricolore (gros aplats verts, rouges) : comme Power BI, une seule couleur de série,
+   et seul l'écart se voit. Objectif tenu = bleu Y&S ; en dessous = le même bleu, pâle ; au-dessus = orange (série 3). */
+html[data-gabarit="pro"] .graph .b-ok { fill: var(--suite-serie-1); }                            /* objectif tenu : bleu */
+html[data-gabarit="pro"] .graph .b-peu { fill: var(--suite-serie-1); fill-opacity: .45; }         /* sous l'objectif : bleu pâle */
+html[data-gabarit="pro"] .graph .b-trop { fill: var(--suite-serie-3); }                          /* au-dessus : orange */
+
+/* 12/12/2026 Yoann : tableau des moyennes façon Power BI : pas de cases colorées, des lignes fines, des chiffres nets ;
+   seul le chiffre hors objectif prend la couleur d'écart (orange), le chiffre tenu reste dans le bleu de la charte. */
+html[data-gabarit="pro"] .moyennes { border-spacing: 0; }                                        /* cases collées, comme un tableau */
+html[data-gabarit="pro"] .moyennes th { font-weight: 600; color: var(--suite-texte-doux); font-size: 12px; padding: 6px 4px; border-bottom: 1px solid var(--suite-trait-fort); }   /* en-têtes gris, filet dessous */
+html[data-gabarit="pro"] .moyennes td { background: transparent; border-radius: 0; border-bottom: 1px solid var(--suite-trait); padding: 8px 4px; }   /* ligne fine, pas de fond */
+html[data-gabarit="pro"] .moyennes td b { font-weight: 600; color: var(--suite-texte); }          /* chiffre semi-gras, encre */
+html[data-gabarit="pro"] .moyennes td.ok, html[data-gabarit="pro"] .moyennes td.trop { background: transparent; }   /* plus d'aplat vert ou rouge */
+html[data-gabarit="pro"] .moyennes td.ok b { color: var(--suite-serie-1); }                      /* tenu : bleu */
+html[data-gabarit="pro"] .moyennes td.trop b { color: var(--suite-serie-3); }                    /* dépassé : orange */
+html[data-gabarit="pro"] .moyennes td small { color: var(--suite-texte-tres-doux); }             /* objectif en petit, gris clair */
+
+/* Courbe du poids (sur le bandeau bleu) : trait fin, point bleu clair, objectif en pointillés. */
+html[data-gabarit="pro"] .graph.sombre .g-courbe { stroke-width: 2; }                            /* courbe plus fine */
+html[data-gabarit="pro"] .graph.sombre .g-point { fill: var(--suite-medaillon-clair); stroke-width: 1.5; }   /* dernier point : bleu clair */
+html[data-gabarit="pro"] .graph.sombre .g-plan { stroke-dasharray: 3 3; stroke-width: 1; }       /* plan vers l'objectif : pointillés fins */
+html[data-gabarit="pro"] .graph.sombre .g-but { fill: var(--suite-embleme-clair); }              /* 12/12/2026 Yoann : objectif de poids en bleu clair, plus en vert */
+
+/* Anneau du jour : bouts droits, comme une jauge Power BI. */
+html[data-gabarit="pro"] .anneau .trace { stroke-linecap: butt; }
+
+/* Jauges des macros et barres d'objectif : plates, fines, sans halo. */
+html[data-gabarit="pro"] .jauge { height: 8px; border-radius: 2px; }                             /* piste fine */
+html[data-gabarit="pro"] .jauge i { border-radius: 2px; }                                        /* remplissage plat */
+html[data-gabarit="pro"] .jauge i.plein { box-shadow: none; }                                    /* plus de halo quand c'est plein */
+html[data-gabarit="pro"] .barre-objectif { height: 10px; border-radius: 2px; }                   /* barre d'objectif plate */
+html[data-gabarit="pro"] .barre-objectif.mange i { border-radius: 2px; }                         /* « mangé » plat aussi */
+html[data-gabarit="pro"] .jauge-sim .piste, html[data-gabarit="pro"] .jauge-sim .piste i { border-radius: 2px; }   /* simulation plate */
+html[data-gabarit="pro"] .macro b, html[data-gabarit="pro"] .macro .valeur { font-weight: 600; } /* libellés semi-gras */
+
+/* Légendes : petits ronds de 8 px, comme Power BI. */
+html[data-gabarit="pro"] .legende { font-weight: 400; gap: 6px 16px; }                           /* légende sobre */
+html[data-gabarit="pro"] .legende span::before { width: 8px; height: 8px; border-radius: 50%; }  /* pastille ronde */
+html[data-gabarit="pro"] .legende-objectif .pastille { width: 8px; height: 8px; border-radius: 50%; }   /* idem pour l'objectif */
+
+/* Cartes d'indicateur (chiffre du bandeau, tuiles) : chiffre semi-gras, libellé sans majuscules. */
+html[data-gabarit="pro"] .hero-chiffre { font-weight: 600; letter-spacing: -.02em; }             /* grand chiffre semi-gras */
+html[data-gabarit="pro"] .sur-titre { text-transform: none; letter-spacing: 0; font-weight: 600; }   /* titre du visuel sans majuscules */
+html[data-gabarit="pro"] .tuile { border-radius: 4px; }                                          /* tuiles à angles nets */
+html[data-gabarit="pro"] .tuile span { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 12px; }   /* libellé simple */
+html[data-gabarit="pro"] .tuile strong { font-weight: 600; }                                     /* valeur semi-gras */
+
+/* 12/12/2026 Yoann : APK Android, la barre de suite descend sous la barre d'état (heure, batterie), comme dans Planning.
+   :has() = « la page dont le corps est l'APK » (classe native posée par index.html de Nutrition.App). */
+html[data-gabarit="pro"]:has(body.native) { --suite-hauteur-totale: calc(60px + 14px + 32px); }   /* hauteur de la barre + barre d'état */
+html[data-gabarit="pro"] body.native .suite-barre { padding-top: 32px; }                          /* place de la barre d'état */
+html[data-gabarit="pro"] body.native .tete { padding-top: 10px; }                                 /* l'en-tête n'a plus à laisser cette place */
