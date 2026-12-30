@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes pas : tuto iPhone</title>
+<style>
+:root{--bg:#f4f5f2;--fg:#1c211e;--mut:#5f6b64;--acc:#e2335f;--ok:#1f9d6b;--carte:#fff;--bord:#dde2dd;--code:#eef1ed}
+@media (prefers-color-scheme:dark){:root{--bg:#111513;--fg:#e8ede9;--mut:#9aa7a0;--carte:#1a1f1c;--bord:#2a332e;--code:#232a26;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left)) 60px max(16px,env(safe-area-inset-right))}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:1.6rem;line-height:1.2;margin:0}
+h2{font-size:1.2rem;margin:14px 0 0;color:var(--acc)}
+.etape{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-right:8px;flex:none}
+.txt{display:flex;align-items:flex-start;font-size:1.05rem}
+.txt b{color:var(--acc)}
+/* Téléphone dessiné */
+.tel{width:230px;height:430px;margin:0 auto;border:9px solid #1b1b1d;border-radius:36px;background:#f2f2f7;color:#111;position:relative;overflow:hidden;font:12px/1.3 -apple-system,system-ui,sans-serif}
+.tel.sombre{background:#000;color:#fff}
+.ilot{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:70px;height:18px;background:#1b1b1d;border-radius:10px}
+.barre{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:#888;border-radius:3px}
+.ecran{position:absolute;inset:30px 10px 16px;display:flex;flex-direction:column;gap:7px}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-top:10px}
+.ic{width:38px;height:38px;border-radius:9px;margin:0 auto}
+.lbl{font-size:8px;text-align:center;margin-top:2px;color:#fff}
+.racc{background:linear-gradient(135deg,#ff375f 0 45%,#5e5ce6 45% 100%);position:relative}
+.racc::after{content:"";position:absolute;inset:9px;border:3px solid rgba(255,255,255,.9);border-radius:6px;transform:rotate(45deg) scale(.7)}
+.titre{font-weight:700;font-size:20px;margin-top:4px}
+.ligne{background:#fff;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tel.sombre .ligne{background:#1c1c1e}
+.action{background:#fff;border-radius:12px;padding:9px 10px;line-height:1.5}
+.pill{display:inline-block;background:#dbe6ff;color:#0a5bd8;border-radius:6px;padding:0 5px;font-weight:600}
+.pv{display:inline-block;background:#e8e0ff;color:#6b3fd8;border-radius:6px;padding:0 5px;font-weight:600}
+.rech{background:#e3e3e8;border-radius:10px;padding:7px 10px;color:#666}
+.bleu{color:#0a7aff;font-weight:600}
+.onglets{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#f9f9fb;border-top:1px solid #ddd;padding:6px 0 4px;font-size:9px;color:#888}
+.onglets span.on{color:#0a7aff;font-weight:600}
+.plus{position:absolute;top:2px;right:4px;font-size:24px;color:#0a7aff;font-weight:300}
+.cible{position:absolute;border:3px solid #ff2d2d;border-radius:50%;box-shadow:0 0 0 4px rgba(255,45,45,.25);animation:pulse 1.4s infinite;pointer-events:none}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,45,45,.05)}}
+@media (prefers-reduced-motion:reduce){.cible{animation:none}}
+.fleche{position:absolute;color:#ff2d2d;font-size:34px;font-weight:700;text-shadow:0 0 4px #fff}
+.copier{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.val{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;background:var(--code);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere;flex:1 1 200px;min-width:0}
+button{font:600 .95rem -apple-system,system-ui,sans-serif;border:0;border-radius:999px;padding:10px 18px;background:var(--acc);color:#fff}
+button.ok{background:var(--ok)}
+.note{color:var(--mut);font-size:.95rem;margin:0}
+.horloge{font-size:30px;font-weight:600;text-align:center;margin:8px 0}
+.inter{width:34px;height:20px;border-radius:10px;background:#34c759;position:relative}.inter::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+</style></head><body><main>
+<h1>Les pas de la montre de Sophie, tout seuls chaque soir</h1>
+<p class="note">À faire une fois sur l'iPhone de Sophie. Le rond rouge montre où appuyer. Les dessins ressemblent à l'iPhone, sans être des photos exactes.</p>
+
+<h2>Ouvrir l'appli Raccourcis</h2>
+
+<div class="etape">
+  <div class="txt"><span class="num">1</span><span>Reviens à l'écran avec toutes les icônes : <b>glisse le doigt de tout en bas vers le haut</b>.</span></div>
+  <div class="tel sombre"><div class="ilot"></div><div class="ecran" style="background:linear-gradient(#2b4a6f,#5a3c6e);border-radius:22px;padding:10px">
+    <div class="grille">
+      <div><div class="ic" style="background:#34c759"></div><div class="lbl">Messages</div></div>
+      <div><div class="ic" style="background:#0a7aff"></div><div class="lbl">App Store</div></div>
+      <div><div class="ic" style="background:#8e8e93"></div><div class="lbl">Réglages</div></div>
+      <div><div class="ic" style="background:#ff9500"></div><div class="lbl">Photos</div></div>
+      <div><div class="ic" style="background:#fff"></div><div class="lbl">Santé</div></div>
+      <div><div class="ic racc"></div><div class="lbl">Raccourcis</div></div>
+    </div></div>
+    <div class="barre" style="background:#fff"></div>
+    <div class="fleche" style="left:100px;bottom:16px">↑</div>
+    <div class="cible" style="left:70px;bottom:-4px;width:80px;height:24px"></div>
+  </div>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">2</span><span>Cherche l'icône <b>Raccourcis</b> (carré rose et bleu) et appuie dessus. Si tu ne la vois pas : glisse le doigt <b>vers le bas au milieu de l'écran</b> et tape « Raccourcis ». <b>Ce n'est pas l'engrenage gris « Réglages ».</b></span></div>
+  <div class="tel sombre"><div class="ilot"></div><div class="ecran" style="background:linear-gradient(#2b4a6f,#5a3c6e);border-radius:22px;padding:10px">
+    <div class="grille">
+      <div><div class="ic" style="background:#34c759"></div><div class="lbl">Messages</div></div>
+      <div><div class="ic" style="background:#0a7aff"></div><div class="lbl">App Store</div></div>
+      <div><div class="ic" style="background:#8e8e93"></div><div class="lbl">Réglages ✗</div></div>
+      <div><div class="ic" style="background:#ff9500"></div><div class="lbl">Photos</div></div>
+      <div><div class="ic" style="background:#fff"></div><div class="lbl">Santé</div></div>
+      <div><div class="ic racc"></div><div class="lbl">Raccourcis ✓</div></div>
+    </div></div>
+    <div class="cible" style="left:62px;top:96px;width:50px;height:50px"></div>
+  </div>
+  <p class="note">Plus simple : dis « <b>Dis Siri, ouvre Raccourcis</b> ».</p>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">3</span><span>Tu es au bon endroit si tu vois <b>Raccourcis, Automatisation, Galerie</b> en bas. Appuie sur <b>Raccourcis</b> en bas, puis sur le <b>+</b> en haut à droite.</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="plus">+</div>
+    <div class="titre">Raccourcis</div>
+    <div class="ligne">Tous les raccourcis <span>›</span></div>
+    </div>
+    <div class="onglets"><span class="on">Raccourcis</span><span>Automatisation</span><span>Galerie</span></div>
+    <div class="cible" style="right:2px;top:26px;width:34px;height:34px"></div>
+  </div>
+</div>
+
+<h2>Construire le raccourci</h2>
+
+<div class="etape">
+  <div class="txt"><span class="num">4</span><span>Appuie sur <b>Ajouter une action</b> (ou la barre de recherche en bas). Tape <b>santé</b>, puis choisis <b>Rechercher des échantillons de santé</b>.</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="titre" style="font-size:15px">Nouveau raccourci</div>
+    <div class="rech">🔍 santé</div>
+    <div class="ligne">❤️ Rechercher des échantillons de santé</div>
+    <div class="ligne">❤️ Enregistrer un échantillon…</div>
+    </div>
+    <div class="cible" style="left:4px;top:92px;width:206px;height:40px;border-radius:12px"></div>
+  </div>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">5</span><span>Dans l'action, appuie sur le mot bleu du type et choisis <b>Nombre de pas</b>. Pour la date, choisis <b>Aujourd'hui</b>.</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="action">❤️ Rechercher tous les <span class="pill">Nombre de pas</span><br>où Date de début est <span class="pill">aujourd'hui</span></div>
+    </div>
+    <div class="cible" style="left:118px;top:30px;width:96px;height:28px;border-radius:10px"></div>
+  </div>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">6</span><span>Dans la recherche en bas, tape <b>statistiques</b>, choisis <b>Calculer les statistiques</b>, puis mets <b>Somme</b>.</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="action">❤️ Rechercher tous les <span class="pill">Nombre de pas</span>…</div>
+    <div class="action">🧮 Obtenir <span class="pill">Somme</span> de <span class="pv">Échantillons</span></div>
+    </div>
+    <div class="cible" style="left:72px;top:82px;width:62px;height:28px;border-radius:10px"></div>
+  </div>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">7</span><span>Copie ce lien avec le bouton. Puis tape <b>URL</b> dans la recherche, choisis <b>Obtenir le contenu de l'URL</b>, appuie sur le mot bleu « URL » et <b>colle</b>.</span></div>
+  <div class="copier"><span class="val" id="url">https://erqcogetohtjibcffwxv.supabase.co/rest/v1/rpc/pas_sophie?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVycWNvZ2V0b2h0amliY2Zmd3h2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4Nzk0MTAsImV4cCI6MjExMTQ1NTQxMH0.WGgn8rwIvTHtMjZEgAMc5D-kkjiTpwkVsomc6CIfd7w</span><button data-c="url">Copier le lien</button></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="action">❤️ Rechercher… <span class="pill">Nombre de pas</span></div>
+    <div class="action">🧮 Obtenir <span class="pill">Somme</span>…</div>
+    <div class="action">🌐 Obtenir le contenu de <span class="pill">URL</span> <span style="float:right">›</span></div>
+    </div>
+    <div class="cible" style="left:118px;top:126px;width:50px;height:28px;border-radius:10px"></div>
+  </div>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">8</span><span>Appuie sur la petite flèche <b>›</b> à droite de cette action. Mets Méthode : <b>POST</b>. Corps de la requête : <b>JSON</b>. Puis <b>Ajouter un champ</b>, choisis <b>Nombre</b>. Clé : <b>n</b>. Valeur : appuie sur <b>Statistiques</b> au-dessus du clavier.</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="action">🌐 Obtenir le contenu de <span class="pill">URL</span> ⌄<br>
+      Méthode <span class="pill" style="float:right">POST</span><br>
+      Corps <span class="pill" style="float:right">JSON</span><br>
+      <span style="color:#888">Nombre</span> &nbsp;<b>n</b> <span class="pv" style="float:right">Statistiques</span></div>
+    </div>
+    <div class="cible" style="left:130px;top:84px;width:80px;height:28px;border-radius:10px"></div>
+  </div>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">9</span><span>En haut, appuie sur le nom pour l'appeler <b>Mes pas</b>. Appuie sur <b>▶</b> en bas pour l'essayer, puis <b>Autoriser</b> l'accès à Santé. Ensuite <b>OK</b>.</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="titre" style="font-size:15px">Mes pas ⌄ <span class="bleu" style="float:right;font-size:13px">OK</span></div>
+    <div class="action" style="text-align:center"><b>« Mes pas » souhaite accéder à Santé</b><br><span class="bleu">Autoriser</span></div>
+    <div style="position:absolute;bottom:4px;right:6px;font-size:22px;color:#0a7aff">▶</div>
+    </div>
+    <div class="cible" style="right:-4px;bottom:6px;width:38px;height:38px"></div>
+  </div>
+</div>
+
+<h2>Le lancer tout seul chaque soir</h2>
+
+<div class="etape">
+  <div class="txt"><span class="num">10</span><span>En bas, appuie sur <b>Automatisation</b>, puis sur le <b>+</b> en haut à droite (ou « Nouvelle automatisation »).</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="plus">+</div>
+    <div class="titre">Automatisation</div>
+    </div>
+    <div class="onglets"><span>Raccourcis</span><span class="on">Automatisation</span><span>Galerie</span></div>
+    <div class="cible" style="left:72px;bottom:-6px;width:74px;height:30px;border-radius:12px"></div>
+  </div>
+</div>
+
+<div class="etape">
+  <div class="txt"><span class="num">11</span><span>Choisis <b>Heure de la journée</b>. Mets <b>23:00</b>, <b>Quotidien</b>, coche <b>Exécuter immédiatement</b>, puis <b>Suivant</b>. Choisis <b>Mes pas</b>. C'est fini !</span></div>
+  <div class="tel"><div class="ilot"></div><div class="ecran">
+    <div class="titre" style="font-size:15px">Quand <span class="bleu" style="float:right;font-size:13px">Suivant</span></div>
+    <div class="horloge">23:00</div>
+    <div class="ligne">Quotidien <span class="bleu">✓</span></div>
+    <div class="ligne">Exécuter immédiatement <span class="inter"></span></div>
+    </div>
+    <div class="cible" style="left:150px;top:150px;width:46px;height:32px;border-radius:14px"></div>
+  </div>
+</div>
+
+<p class="note">Ensuite, il n'y a plus rien à faire : chaque soir à 23 h, les pas de la Coros arrivent dans l'appli, sur les deux téléphones. Bloqué ? Une photo de l'écran de l'iPhone, et on te dit où appuyer.</p>
+</main>
+<script>
+document.querySelectorAll("button[data-c]").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById(b.dataset.c),t=el.textContent.trim();
+  const ok=()=>{b.textContent="Copié ✓";b.classList.add("ok");setTimeout(()=>{b.textContent="Copier le lien";b.classList.remove("ok")},2000)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Sélectionné : Copier"};
+  try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}
+}));
+</script>
+</body></html>
